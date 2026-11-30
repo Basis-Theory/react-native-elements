@@ -1,6 +1,5 @@
 import type { ForwardedRef } from 'react';
 import { useId, useRef, useState } from 'react';
-import type { TextInput } from 'react-native';
 import {
   ElementType,
   type BTDateRef,
@@ -8,7 +7,7 @@ import {
   type EventConsumers,
 } from '../BaseElementTypes';
 import { useBtRefUnmount } from './shared/useBtRefUnmount';
-import { useBtRef } from './shared/useBtRef';
+import { useBtRef, type TextInputRef } from './shared/useBtRef';
 import { useMask } from './shared/useMask';
 import { useUserEventHandlers } from './shared/useUserEventHandlers';
 import { useCleanupStateBeforeUnmount } from './shared/useCleanStateOnUnmount';
@@ -28,7 +27,7 @@ const useCardExpirationDateElement = ({
 
   const type = ElementType.EXPIRATION_DATE;
 
-  const elementRef = useRef<TextInput>(null);
+  const elementRef = useRef<TextInputRef>(null);
   const [elementValue, setElementValue] = useState<string>('');
 
   useCleanupStateBeforeUnmount(id);

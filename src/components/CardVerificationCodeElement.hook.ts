@@ -1,13 +1,12 @@
 import type { ForwardedRef } from 'react';
 import { useId, useRef, useState } from 'react';
-import type { TextInput } from 'react-native';
 import {
   ElementType,
   type BTRef,
   type EventConsumers,
 } from '../BaseElementTypes';
 import { useBtRefUnmount } from './shared/useBtRefUnmount';
-import { useBtRef } from './shared/useBtRef';
+import { useBtRef, type TextInputRef } from './shared/useBtRef';
 import { useUserEventHandlers } from './shared/useUserEventHandlers';
 import { useMask } from './shared/useMask';
 import { useCleanupStateBeforeUnmount } from './shared/useCleanStateOnUnmount';
@@ -29,7 +28,7 @@ export const useCardVerificationCodeElement = ({
 
   const type = ElementType.CVC;
 
-  const elementRef = useRef<TextInput>(null);
+  const elementRef = useRef<TextInputRef>(null);
   const [elementValue, setElementValue] = useState<string>('');
 
   useCleanupStateBeforeUnmount(id);

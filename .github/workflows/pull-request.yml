@@ -55,3 +55,31 @@ jobs:
 
       - name: Verify
         run: make verify
+
+  verify-react-native-range:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        react-native: ["0.87", "0.88"]
+    env:
+      CI: 1
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v2
+
+      # react-native 0.87+ requires Node 22
+      - name: Use Node 22.x
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.x
+
+      - name: Install deps (with cache)
+        uses: bahmutov/npm-install@v1
+        with:
+          install-command: yarn --immutable --no-progress --ignore-scripts
+
+      - name: Install react-native ${{ matrix.react-native }}
+        run: node scripts/react-native-ceiling.js ${{ matrix.react-native }}
+
+      - name: Verify
+        run: make verify

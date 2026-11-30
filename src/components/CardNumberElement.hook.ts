@@ -1,13 +1,12 @@
 import type { CreditCardType } from '../types';
 import type { ForwardedRef } from 'react';
 import { useId, useRef, useState } from 'react';
-import type { TextInput } from 'react-native';
 import {
   ElementType,
   type BTRef,
   type EventConsumers,
 } from '../BaseElementTypes';
-import { useBtRef } from './shared/useBtRef';
+import { useBtRef, type TextInputRef } from './shared/useBtRef';
 import { useBtRefUnmount } from './shared/useBtRefUnmount';
 import { useMask } from './shared/useMask';
 import { useUserEventHandlers } from './shared/useUserEventHandlers';
@@ -57,7 +56,7 @@ export const useCardNumberElement = ({
   const id = useId();
 
   const type = ElementType.CARD_NUMBER;
-  const elementRef = useRef<TextInput>(null);
+  const elementRef = useRef<TextInputRef>(null);
   const [elementValue, setElementValue] = useState<string>('');
   const [selectedNetwork, setSelectedNetwork] = useState<CardBrand | undefined>(undefined);
   const { getMetadataFromCardNumber } = useCardMetadata();

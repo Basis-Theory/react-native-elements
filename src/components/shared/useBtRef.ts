@@ -1,6 +1,5 @@
 import type { Dispatch, ForwardedRef, RefObject, SetStateAction } from 'react';
 import { useEffect } from 'react';
-import type { TextInput } from 'react-native';
 import type {
   BTDateRef,
   BTRef,
@@ -11,9 +10,15 @@ import type {
 import { ElementType } from '../../BaseElementTypes';
 import { _elementValues } from '../../ElementValues';
 
+export interface TextInputRef {
+  blur(): void;
+  clear(): void;
+  focus(): void;
+}
+
 type UseBtRefProps = {
   btRef?: ForwardedRef<BTDateRef | BTRef>;
-  elementRef: RefObject<TextInput | null>;
+  elementRef: RefObject<TextInputRef | null>;
   id: string;
   setElementValue: Dispatch<SetStateAction<string>>;
   type?: ElementType;

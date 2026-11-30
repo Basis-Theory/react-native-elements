@@ -3,6 +3,7 @@ import type { TextInputProps } from 'react-native';
 import type { UseTextElementProps } from './TextElement.hook';
 import { useTextElement } from './TextElement.hook';
 import MaskInput from 'react-native-mask-input';
+import { toMaskInputRef } from './shared/toMaskInputRef';
 
 type TextInputSupportedProps =
   | 'autoComplete'
@@ -73,7 +74,7 @@ export const TextElement = ({
       placeholder={placeholder}
       placeholderFillCharacter=""
       placeholderTextColor={placeholderTextColor}
-      ref={elementRef}
+      ref={toMaskInputRef(elementRef)}
       returnKeyType={returnKeyType}
       secureTextEntry={secureTextEntry}
       style={style}
