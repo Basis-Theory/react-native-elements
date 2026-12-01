@@ -60,12 +60,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        react-native: ["0.87", "0.88"]
+        react-native: ["0.86", "0.87", "0.88"]
     env:
       CI: 1
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
       # react-native 0.87+ requires Node 22
       - name: Use Node 22.x
@@ -74,7 +74,7 @@ jobs:
           node-version: 22.x
 
       - name: Install deps (with cache)
-        uses: bahmutov/npm-install@v1
+        uses: bahmutov/npm-install@20216767ca67f0f7b4d095dc5859c5700a6581cb # v1
         with:
           install-command: yarn --immutable --no-progress --ignore-scripts
 
@@ -83,3 +83,6 @@ jobs:
 
       - name: Verify
         run: make verify
+
+      - name: Build
+        run: yarn build
