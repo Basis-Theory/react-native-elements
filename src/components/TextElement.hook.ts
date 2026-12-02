@@ -1,6 +1,5 @@
 import type { ForwardedRef } from 'react';
 import { useId, useRef, useState } from 'react';
-import type { TextInput } from 'react-native';
 import {
   ElementType,
   type EventConsumers,
@@ -8,7 +7,7 @@ import {
   type Mask,
 } from '../BaseElementTypes';
 import { useBtRefUnmount } from './shared/useBtRefUnmount';
-import { useBtRef } from './shared/useBtRef';
+import { useBtRef, type TextInputRef } from './shared/useBtRef';
 import { useUserEventHandlers } from './shared/useUserEventHandlers';
 import type { TransformType } from './shared/useTransform';
 import { useCleanupStateBeforeUnmount } from './shared/useCleanStateOnUnmount';
@@ -30,7 +29,7 @@ export const useTextElement = ({
 }: UseTextElementProps) => {
   const id = useId();
 
-  const elementRef = useRef<TextInput>(null);
+  const elementRef = useRef<TextInputRef>(null);
   const [elementValue, setElementValue] = useState<string>('');
 
   useBtRefUnmount({ btRef });

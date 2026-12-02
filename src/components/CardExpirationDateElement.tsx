@@ -3,6 +3,7 @@ import type { TextInputProps } from 'react-native';
 import MaskInput from 'react-native-mask-input';
 import type { UseCardExpirationDateElementProps } from './CardExpirationDateElement.hook';
 import { useCardExpirationDateElement } from './CardExpirationDateElement.hook';
+import { toMaskInputRef } from './shared/toMaskInputRef';
 
 type TextInputSupportedProps =
   | 'autoComplete'
@@ -67,7 +68,7 @@ export const CardExpirationDateElement = ({
       placeholder={placeholder}
       placeholderFillCharacter=""
       placeholderTextColor={placeholderTextColor}
-      ref={elementRef}
+      ref={toMaskInputRef(elementRef)}
       returnKeyType={returnKeyType}
       style={style}
       textContentType={textContentType}

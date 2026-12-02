@@ -3,6 +3,7 @@ import { type TextInputProps } from 'react-native';
 import MaskInput from 'react-native-mask-input';
 import type { UseCardVerificationCodeElementProps } from './CardVerificationCodeElement.hook';
 import { useCardVerificationCodeElement } from './CardVerificationCodeElement.hook';
+import { toMaskInputRef } from './shared/toMaskInputRef';
 
 type TextInputSupportedProps =
   | 'autoComplete'
@@ -69,7 +70,7 @@ export const CardVerificationCodeElement = ({
       placeholder={placeholder}
       placeholderFillCharacter=""
       placeholderTextColor={placeholderTextColor}
-      ref={elementRef}
+      ref={toMaskInputRef(elementRef)}
       returnKeyType={returnKeyType}
       style={style}
       textContentType={textContentType}

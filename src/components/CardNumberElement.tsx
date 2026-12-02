@@ -10,6 +10,7 @@ import type { UseCardNumberElementProps } from './CardNumberElement.hook';
 import { useCardNumberElement } from './CardNumberElement.hook';
 import { BrandPicker } from './BrandPicker';
 import { CardBrandIcon } from './CardBrandIcon';
+import { toMaskInputRef } from './shared/toMaskInputRef';
 
 type TextInputSupportedProps =
   | 'autoComplete'
@@ -183,7 +184,7 @@ export const CardNumberElement = ({
         placeholder={placeholder}
         placeholderFillCharacter=""
         placeholderTextColor={placeholderTextColor}
-        ref={elementRef}
+        ref={toMaskInputRef(elementRef)}
         returnKeyType={returnKeyType}
         style={[style, positionedIcon && inputInset]}
         textContentType={textContentType}
