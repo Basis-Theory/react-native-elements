@@ -1,3 +1,10 @@
+## [4.4.1](https://github.com/Basis-Theory/react-native-elements/compare/v4.4.0...v4.4.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* support react-native 0.87 and 0.88 ([#68](https://github.com/Basis-Theory/react-native-elements/issues/68)) ([759a36b](https://github.com/Basis-Theory/react-native-elements/commit/759a36bcd1c261de899a4c35872f49a07fdb40ad))
+
 # [4.4.0](https://github.com/Basis-Theory/react-native-elements/compare/v4.3.0...v4.4.0) (2026-09-18)
 
 
