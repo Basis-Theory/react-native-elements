@@ -1,3 +1,5 @@
+## [4.4.2](https://github.com/Basis-Theory/react-native-elements/compare/v4.4.1...v4.4.2) (2026-12-19)
+
 ## [4.4.1](https://github.com/Basis-Theory/react-native-elements/compare/v4.4.0...v4.4.1) (2026-12-02)
 
 
