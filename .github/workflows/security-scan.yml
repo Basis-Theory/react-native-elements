@@ -12,8 +12,9 @@ jobs:
     name: Semgrep
     permissions:
       contents: read
-    uses: Basis-Theory/public-security-workflows/.github/workflows/pr-check.yml@1c4c50f381f092a48dbb8dfd7340dcd451653688 # master
-    secrets: inherit
+    uses: Basis-Theory/public-security-workflows/.github/workflows/pr-check.yml@cc2058a547c281c0f24bbe45981b7276669f0a58
+    secrets:
+      SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
 
   # Keep the required scan-code and scan-deps checks in pull-request.yml unambiguous.
   snyk-security-scan:
