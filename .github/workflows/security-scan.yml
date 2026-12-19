@@ -2,17 +2,25 @@ name: Security Scan
 
 on:
   pull_request:
-    branches: [master, release]
+    branches: [master, release, "release/**"]
   schedule:
     - cron: '0 12 * * 1' # 12pm UTC every Monday
   workflow_dispatch:
 
 jobs:
-  scan-code:
+  semgrep:
+    name: Semgrep
+    permissions:
+      contents: read
+    uses: Basis-Theory/public-security-workflows/.github/workflows/pr-check.yml@1c4c50f381f092a48dbb8dfd7340dcd451653688 # master
+    secrets: inherit
+
+  # Keep the required scan-code and scan-deps checks in pull-request.yml unambiguous.
+  snyk-security-scan:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
       - name: Snyk code scan
         uses: snyk/actions/node@master
@@ -38,7 +46,7 @@ jobs:
           channel-id: ${{ vars.SLACK_DUCKBOT_SECURITY_SCAN_ALERT_CHANNEL_ID}}
           payload: |
             {
-              "text": "Security Scan Failed"
+              "text": "Security Scan Failed",
               "blocks": [
                 {
                   "type": "section",
